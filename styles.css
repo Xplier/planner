@@ -1,0 +1,598 @@
+@font-face {
+  font-family: "Mono Terminal Cams";
+  src: url("fonts/mono-terminal-cams-iia.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font: "Mono Terminal Cams", "Inter", ui-monospace, "Cascadia Code",
+    Consolas, monospace;
+  --bg: #000000;
+  --bg-accent: #0a0a0a;
+  --column-bg: #0d0d0d;
+  --column-header: #161616;
+  --card-bg: #1a1a1a;
+  --card-bg-hover: #262626;
+  --text: #ffffff;
+  --text-dim: #8a8a8a;
+  --primary: #ffffff;
+  --primary-hover: #d6d6d6;
+  --on-primary: #000000;
+  --danger: #ff5c5c;
+  --border: rgba(255, 255, 255, 0.14);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* The hidden attribute must always win over display rules below. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: var(--font);
+  background: radial-gradient(1200px 600px at 10% -10%, #141414 0%, var(--bg) 55%);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  font-size: 22px;
+  color: var(--primary);
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---------- View tabs ---------- */
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.tab {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dim);
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+
+/* Only the active view is shown. */
+.view[hidden] {
+  display: none !important;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease, color 0.15s ease;
+  color: var(--text);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+}
+
+/* ---------- Board ---------- */
+.board {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+/* ---------- Column ---------- */
+.column {
+  flex: 0 0 290px;
+  width: 290px;
+  background: var(--column-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 130px);
+  box-shadow: var(--shadow);
+}
+
+.column.dragging {
+  opacity: 0.5;
+}
+
+.column.drag-over-col {
+  outline: 2px dashed var(--primary);
+  outline-offset: 2px;
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--column-header);
+  border-radius: var(--radius) var(--radius) 0 0;
+  cursor: grab;
+}
+
+.column-header:active {
+  cursor: grabbing;
+}
+
+.column-title {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: inherit;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+
+.column-title:focus {
+  outline: none;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.column-count {
+  font-size: 12px;
+  color: var(--text-dim);
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.column-delete {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.column-delete:hover {
+  color: var(--danger);
+  background: rgba(255, 92, 122, 0.12);
+}
+
+.card-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 24px;
+  scrollbar-width: thin;
+}
+
+.card-list.drag-over {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- Card ---------- */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: grab;
+  position: relative;
+  word-break: break-word;
+  transition: background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.card:hover {
+  background: var(--card-bg-hover);
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.card.dragging {
+  opacity: 0.4;
+}
+
+.card-text {
+  white-space: pre-wrap;
+}
+
+.card-text[contenteditable="true"] {
+  outline: none;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+}
+
+.card-delete {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.card:hover .card-delete {
+  opacity: 1;
+}
+
+.card-delete:hover {
+  color: var(--danger);
+  background: rgba(255, 92, 122, 0.14);
+}
+
+/* Drop placeholder */
+.drop-placeholder {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px dashed var(--primary);
+  border-radius: 10px;
+  height: 38px;
+}
+
+/* ---------- Add card ---------- */
+.add-card-btn {
+  margin: 0 10px 10px;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.add-card-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+.add-card-form {
+  padding: 0 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-card-input {
+  width: 100%;
+  resize: vertical;
+  min-height: 56px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 10px;
+}
+
+.add-card-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Add column ---------- */
+.add-column {
+  flex: 0 0 290px;
+  width: 290px;
+}
+
+.add-column-btn {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-dim);
+  padding: 14px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.add-column-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--text);
+}
+
+.add-column-btn .plus {
+  font-size: 16px;
+  margin-right: 4px;
+}
+
+.add-column-form {
+  background: var(--column-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add-column-input {
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  padding: 9px 11px;
+}
+
+.add-column-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* ---------- Empty state ---------- */
+.empty-hint {
+  color: var(--text-dim);
+  font-size: 13px;
+  text-align: center;
+  padding: 10px 6px;
+  font-style: italic;
+}
+
+/* ---------- Notes view ---------- */
+.notes {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.notes-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.5);
+  flex-wrap: wrap;
+}
+
+.tool {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 9px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.tool:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.tool.is-active {
+  color: var(--on-primary);
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.tool-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  margin: 0 4px;
+}
+
+.save-state {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.notes-page {
+  flex: 1;
+  overflow-y: auto;
+  padding: 40px 24px 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  scrollbar-width: thin;
+}
+
+.notes-title {
+  width: 100%;
+  max-width: 760px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 32px;
+  font-weight: 700;
+  padding: 4px 0;
+  margin-bottom: 14px;
+}
+
+.notes-title:focus {
+  outline: none;
+}
+
+.notes-title::placeholder {
+  color: var(--text-dim);
+  opacity: 0.5;
+}
+
+.notes-body {
+  width: 100%;
+  max-width: 760px;
+  min-height: 60vh;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.7;
+  outline: none;
+}
+
+.notes-body:empty::before {
+  content: attr(data-placeholder);
+  color: var(--text-dim);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.notes-body h1 {
+  font-size: 26px;
+  margin: 18px 0 8px;
+}
+
+.notes-body h2 {
+  font-size: 21px;
+  margin: 16px 0 6px;
+}
+
+.notes-body p {
+  margin: 0 0 10px;
+}
+
+.notes-body ul,
+.notes-body ol {
+  margin: 0 0 10px;
+  padding-left: 26px;
+}
+
+.notes-body a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* ---------- Scrollbars (WebKit) ---------- */
+.board::-webkit-scrollbar,
+.card-list::-webkit-scrollbar,
+.notes-page::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+
+.board::-webkit-scrollbar-thumb,
+.card-list::-webkit-scrollbar-thumb,
+.notes-page::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.board::-webkit-scrollbar-thumb:hover,
+.card-list::-webkit-scrollbar-thumb:hover,
+.notes-page::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}

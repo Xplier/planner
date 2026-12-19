@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◧</span>
+      <h1 class="brand-name">Planner</h1>
+    </div>
+    <nav class="tabs" id="view-tabs" aria-label="Views">
+      <button class="tab is-active" data-view="board">Board</button>
+      <button class="tab" data-view="notes">Notes</button>
+    </nav>
+    <div class="topbar-actions">
+      <button id="clear-board" class="btn btn-ghost" title="Remove every column and card">Reset board</button>
+    </div>
+  </header>
+
+  <main id="board" class="board view" data-view="board" aria-label="Board columns">
+    <!-- Columns are rendered here by app.js -->
+
+    <div class="add-column" id="add-column">
+      <button class="add-column-btn" id="add-column-btn">
+        <span class="plus">+</span> Add a column
+      </button>
+      <form class="add-column-form" id="add-column-form" hidden>
+        <input
+          type="text"
+          id="add-column-input"
+          class="add-column-input"
+          placeholder="Enter column title…"
+          autocomplete="off"
+          maxlength="80"
+        />
+        <div class="form-row">
+          <button type="submit" class="btn btn-primary">Add column</button>
+          <button type="button" class="btn btn-ghost" id="add-column-cancel">✕</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <section id="notes" class="notes view" data-view="notes" aria-label="Notes editor" hidden>
+    <div class="notes-toolbar" role="toolbar" aria-label="Formatting">
+      <button class="tool" data-cmd="formatBlock" data-value="h1" title="Heading 1">H1</button>
+      <button class="tool" data-cmd="formatBlock" data-value="h2" title="Heading 2">H2</button>
+      <button class="tool" data-cmd="formatBlock" data-value="p" title="Normal text">¶</button>
+      <span class="tool-sep"></span>
+      <button class="tool" data-cmd="bold" title="Bold"><b>B</b></button>
+      <button class="tool" data-cmd="italic" title="Italic"><i>I</i></button>
+      <button class="tool" data-cmd="underline" title="Underline"><u>U</u></button>
+      <button class="tool" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+      <span class="tool-sep"></span>
+      <button class="tool" data-cmd="insertUnorderedList" title="Bulleted list">•&nbsp;—</button>
+      <button class="tool" data-cmd="insertOrderedList" title="Numbered list">1.&nbsp;—</button>
+      <span class="tool-sep"></span>
+      <span class="save-state" id="save-state">Saved</span>
+    </div>
+    <div class="notes-page">
+      <input
+        type="text"
+        class="notes-title"
+        id="notes-title"
+        placeholder="Untitled note"
+        autocomplete="off"
+      />
+      <div
+        class="notes-body"
+        id="notes-body"
+        contenteditable="true"
+        data-placeholder="Start typing…"
+      ></div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>
